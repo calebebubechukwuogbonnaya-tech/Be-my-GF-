@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Will You Be My Girlfriend? 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#ffd1e3;--bg2:#ff9ec4;--card:rgba(255,255,255,.85);--text:#5a1235;--accent:#e6155e;--accent2:#ff5c95;--no:#7a6a73;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#3a0f2a;--bg2:#1d0615;--card:rgba(50,14,36,.85);--text:#ffe0ee;--accent:#ff4d8d;--accent2:#ff86b3;--no:#b9a3ae}}
+:root[data-theme="dark"]{--bg1:#3a0f2a;--bg2:#1d0615;--card:rgba(50,14,36,.85);--text:#ffe0ee;--accent:#ff4d8d;--accent2:#ff86b3;--no:#b9a3ae}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:linear-gradient(160deg,var(--bg1),var(--bg2));color:var(--text);font-family:'Poppins',system-ui,sans-serif;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+#hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.fh{position:absolute;bottom:-60px;animation:rise linear forwards;opacity:.8}
+@keyframes rise{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+.card{position:relative;z-index:2;width:min(92vw,440px);max-height:94%;overflow-y:auto;background:var(--card);backdrop-filter:blur(8px);border-radius:28px;padding:28px 22px;text-align:center;box-shadow:0 20px 60px rgba(230,21,94,.3);animation:pop .6s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.hero{font-size:84px;display:inline-block;animation:float 3s ease-in-out infinite;filter:drop-shadow(0 8px 10px rgba(230,21,94,.35))}
+@keyframes float{50%{transform:translateY(-14px) rotate(4deg)}}
+h1{font-family:'Pacifico',cursive,serif;font-weight:400;font-size:clamp(26px,7vw,34px);margin:8px 0;color:var(--accent);line-height:1.25}
+p{margin:8px 0 18px;line-height:1.5}
+.row{display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;min-height:90px}
+button{-webkit-tap-highlight-color:transparent;touch-action:manipulation;font:600 17px 'Poppins',system-ui,sans-serif;border:0;border-radius:50px;padding:13px 28px;cursor:pointer;transition:transform .2s;color:#fff}
+button:active{transform:scale(.94)}
+.yes{background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 8px 20px rgba(230,21,94,.4);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{box-shadow:0 8px 32px rgba(230,21,94,.75)}}
+.no{background:var(--no);font-size:15px}
+.letter{text-align:left;background:rgba(255,255,255,.55);border-left:4px solid var(--accent);border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.6;margin:10px 0 16px;color:var(--text);max-height:38vh;overflow-y:auto}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .letter{background:rgba(255,255,255,.08)}}
+:root[data-theme="dark"] .letter{background:rgba(255,255,255,.08)}
+.wa{display:inline-block;background:#25d366;color:#fff;text-decoration:none;font-weight:600;border-radius:50px;padding:14px 26px;box-shadow:0 8px 20px rgba(37,211,102,.4)}
+.hide{display:none}
+.letter{white-space:pre-line}
+.burst{position:fixed;z-index:30;pointer-events:none;animation:bup 1s ease-out forwards}
+@keyframes bup{to{transform:translate(var(--dx),-90px) scale(1.7);opacity:0}}
+#modal{position:fixed;inset:0;z-index:10;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:20px}
+#modal.show{display:flex}
+.box{background:var(--card);backdrop-filter:blur(10px);max-height:90vh;overflow-y:auto;border-radius:24px;padding:26px 22px;width:min(92vw,400px);text-align:center;animation:pop .5s cubic-bezier(.2,1.4,.4,1);border:2px dashed var(--accent)}
+.acct{font-size:26px;font-weight:600;letter-spacing:2px;color:var(--accent);margin:6px 0}
+.small{font-size:13px;opacity:.8}
+.conf{position:fixed;top:-20px;z-index:20;font-size:22px;animation:fall linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+</style>
+</head>
+<body>
+<div id="hearts" aria-hidden="true"></div>
+
+<main class="card" id="card">
+  <div class="hero" id="hero">🧸</div>
+  <h1 id="title">Hey beautiful… will you be my girlfriend? 💕</h1>
+  <p id="sub">I made this whole website just for you. No pressure… okay, a little pressure. 😉</p>
+  <div class="row" id="btns">
+    <button class="yes" id="yes">Yes 💖</button>
+    <button class="no" id="no">No 💔</button>
+  </div>
+  <div class="hide" id="win">
+    <div class="letter" id="letter"></div>
+    <a class="wa" id="wa" target="_blank" rel="noopener">💬 Tell me on WhatsApp</a>
+  </div>
+</main>
+
+<div id="modal">
+  <div class="box">
+    <div style="font-size:60px">💸😂</div>
+    <h1 style="font-size:24px">Pay me for wasting my time</h1>
+    <p class="small">Three “No”s?! Heartbreak has a price, baby. This popup has no close button… only love. 😈</p>
+    <div class="acct" id="acct">8066361247</div>
+    <p style="font-weight:600;margin:0 0 6px">Opay</p>
+    <p class="small">(Just joking… or am I? 😜)</p>
+    <p id="cmsg" class="hide" style="font-weight:600;color:var(--accent);margin:10px 0 4px">Wow… so you’d rather pay me than love me? 😭💔 Okay o, I see you! Even your money is shy to say Yes. Abeg, just click the other button, na. 🥺💖</p>
+    <div class="row" style="min-height:0;margin-top:10px">
+      <button class="no" id="copy" style="background:var(--accent)">Copy number</button>
+      <button class="yes" id="retry">Okay fine, Yes! 🥰</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var PHONE="2348066361247";
+  var noCount=0,dodges=0,offX=0,offY=0,lastDodge=0;
+  var $=function(i){return document.getElementById(i)};
+  var hearts=["💖","💗","💕","💘","🌹","💝","✨","🦋"];
+
+  function spawn(){
+    var h=document.createElement("div");
+    h.className="fh";
+    h.textContent=hearts[Math.floor(Math.random()*hearts.length)];
+    h.style.left=Math.random()*100+"vw";
+    h.style.fontSize=(16+Math.random()*28)+"px";
+    h.style.animationDuration=(6+Math.random()*7)+"s";
+    $("hearts").appendChild(h);
+    setTimeout(function(){h.remove()},13500);
+  }
+  setInterval(spawn,450);
+  for(var i=0;i<8;i++)spawn();
+
+  document.addEventListener("pointerdown",function(e){
+    var em=["💖","💕","✨","🌹"];
+    for(var i=0;i<4;i++){
+      var b=document.createElement("div");
+      b.className="burst";
+      b.textContent=em[Math.floor(Math.random()*em.length)];
+      b.style.left=e.clientX+"px";b.style.top=e.clientY+"px";
+      b.style.setProperty("--dx",(Math.random()*80-40)+"px");
+      document.body.appendChild(b);
+      setTimeout((function(x){return function(){x.remove()}})(b),1000);
+    }
+  });
+
+  var stages=[
+    {hero:"🧸",title:"Hey beautiful… will you be my girlfriend? 💕",sub:"I made this whole website just for you. No pressure… okay, a little pressure. 😉",yes:"Yes 💖",no:"No 💔"},
+    {hero:"🥺",title:"Are you sure that is a No? 😢",sub:"Think again o… my heart is already packed and ready.",yes:"Hmm, actually Yes 💕",no:"Yes, I’m sure it’s No"},
+    {hero:"🌹",title:"What if I promise you candlelit dinners and a lifetime of roses? 🕯️🌹",sub:"Plus slow dances under the stars, sweet “Good morning, my queen” texts, and my hand in yours always. Final offer! (Good luck catching the No 😏)",yes:"Ok fine… Yes! 😍",no:"Still No 🙄"}
+  ];
+
+  function render(){
+    var s=stages[noCount];
+    $("hero").textContent=s.hero;
+    $("title").textContent=s.title;
+    $("sub").textContent=s.sub;
+    $("yes").textContent=s.yes;
+    $("no").textContent=s.no;
+    $("yes").style.transform="scale("+(1+noCount*0.08)+")";
+    $("no").style.transform="none";offX=0;offY=0;dodges=0;
+    var c=$("card");c.style.animation="none";void c.offsetWidth;c.style.animation="pop .5s cubic-bezier(.2,1.4,.4,1)";
+  }
+
+  function confetti(){
+    for(var i=0;i<60;i++){
+      var c=document.createElement("div");
+      c.className="conf";
+      c.textContent=hearts[Math.floor(Math.random()*hearts.length)];
+      c.style.left=Math.random()*100+"vw";
+      c.style.animationDuration=(2+Math.random()*3)+"s";
+      c.style.animationDelay=Math.random()*1.2+"s";
+      document.body.appendChild(c);
+      setTimeout((function(el){return function(){el.remove()}})(c),6500);
+    }
+  }
+
+  var letter="My dearest love,\n\nFrom the moment you came into my world, ordinary days started feeling like a movie I never want to end. Your smile is my favourite sunrise, and your voice is the sweetest song my heart knows by heart.\n\nI can’t promise a perfect life, but I promise to listen, to laugh with you, to hold your hand through every season, and to choose you again each morning.\n\nThank you for saying YES. You just made me the happiest person alive. 💖\n\nForever yours,\nYour Boo 🌹";
+
+  $("yes").onclick=function(){
+    $("hero").textContent="🥰";
+    $("title").textContent="She said YES!!! 🎉💍";
+    $("sub").textContent="You just made my heart do backflips. Here’s a little something for you:";
+    $("btns").classList.add("hide");
+    var le=$("letter"),k=0;le.textContent="";
+    var tw=setInterval(function(){k+=2;le.textContent=letter.slice(0,k);le.scrollTop=le.scrollHeight;if(k>=letter.length)clearInterval(tw)},30);
+    var msg="Hey you 😍💖 I clicked YES on your website!\n\n"+letter;
+    $("wa").href="https://wa.me/"+PHONE+"?text="+encodeURIComponent(msg);
+    $("win").classList.remove("hide");
+    confetti();
+  };
+
+  function dodge(){
+    if(noCount!==2||dodges>=4)return false;
+    dodges++;lastDodge=Date.now();
+    var b=$("no"),c=$("card").getBoundingClientRect(),r=b.getBoundingClientRect(),p=12;
+    var tl=c.left+p+Math.random()*Math.max(0,c.width-r.width-2*p);
+    var tt=c.top+p+Math.random()*Math.max(0,c.height-r.height-2*p);
+    offX+=tl-r.left;offY+=tt-r.top;
+    b.style.transform="translate("+offX+"px,"+offY+"px)";
+    return true;
+  }
+  $("no").addEventListener("pointerenter",dodge);
+
+  $("no").onclick=function(){
+    if(noCount===2&&(dodges<4||Date.now()-lastDodge<300)){
+      if(Date.now()-lastDodge>=300)dodge();
+      return;
+    }
+    noCount++;
+    if(noCount>=3){$("modal").classList.add("show");return}
+    render();
+  };
+
+  $("retry").onclick=function(){
+    $("cmsg").classList.add("hide");$("modal").classList.remove("show");
+    $("yes").click();
+  };
+
+  $("copy").onclick=function(){
+    var n="8066361247",b=$("copy");
+    try{navigator.clipboard.writeText(n).then(function(){b.textContent="Copied ✅"},function(){b.textContent=n})}catch(e){b.textContent=n}
+    var m=$("cmsg");m.classList.remove("hide");m.style.animation="none";void m.offsetWidth;m.style.animation="pop .5s cubic-bezier(.2,1.4,.4,1)";
+    setTimeout(function(){b.textContent="Copy number"},2000);
+  };
+})();
+</script>
+</body>
+</html>
